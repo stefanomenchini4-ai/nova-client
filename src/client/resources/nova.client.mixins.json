@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "dev.nova.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"MinecraftMixin",
+		"BlockMixin",
+		"EntityMixin",
+		"GameRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
