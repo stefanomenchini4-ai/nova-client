@@ -4,17 +4,22 @@ import dev.nova.module.movement.NoSlowdown;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerMixin {
-	/** NoSlowdown: dentro de aiStep, el juego te frena si "estás usando un ítem"; acá le decimos que no. */
-	@Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z"), require = 0)
-	private boolean nova$noSlowItems(LocalPlayer self) {
+	/**
+	 * NoSlowdown: justo antes de que se mueva el jugador (llamada a super.aiStep), deshacemos el x0.2 que
+	 * el juego aplica al usar un ítem. Es un @Inject común (no @Redirect) para no chocar con MixinExtras.
+	 */
+	@Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;aiStep()V"), require = 0)
+	private void nova$noSlowItems(CallbackInfo ci) {
 		NoSlowdown module = NoSlowdown.INSTANCE;
-		if (module != null && module.isEnabled() && module.items()) {
-			return false;
+		LocalPlayer self = (LocalPlayer) (Object) this;
+		if (module != null && module.isEnabled() && module.items() && self.isUsingItem() && !self.isPassenger()) {
+			self.input.leftImpulse *= 5.0F;
+			self.input.forwardImpulse *= 5.0F;
 		}
-		return self.isUsingItem();
 	}
 }
