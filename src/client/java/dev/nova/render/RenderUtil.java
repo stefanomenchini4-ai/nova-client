@@ -96,7 +96,7 @@ public final class RenderUtil {
 		Font font = mc.font;
 		Vec3 cam = context.camera().getPosition();
 		PoseStack poseStack = context.matrixStack();
-		MultiBufferSource.BufferSource buffer = context.consumers();
+		MultiBufferSource buffer = context.consumers();
 		if (buffer == null) {
 			return;
 		}
