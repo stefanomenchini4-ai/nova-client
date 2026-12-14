@@ -4,7 +4,8 @@ public enum Category {
 	COMBAT("Combat"),
 	MOVEMENT("Movement"),
 	RENDER("Render"),
-	PLAYER("Player");
+	PLAYER("Player"),
+	WORLD("World");
 
 	private final String label;
 

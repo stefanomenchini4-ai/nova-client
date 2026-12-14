@@ -92,4 +92,13 @@ public abstract class Module {
 	/** Se llama una vez por tick mientras el módulo está activo y hay un mundo cargado. */
 	public void onTick() {
 	}
+
+	/** Se llama durante el renderizado del mundo (después de las entidades) mientras el módulo está activo. */
+	public void renderWorld(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
+	}
+
+	/** Texto corto opcional que se agrega al lado del nombre del módulo en el HUD (p. ej. resultados de un buscador). */
+	public String hudExtra() {
+		return null;
+	}
 }

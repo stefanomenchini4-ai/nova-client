@@ -30,8 +30,9 @@ public final class HudOverlay {
 		int screenWidth = mc.getWindow().getGuiScaledWidth();
 		int y = 4;
 		for (Module module : active) {
-			String name = module.getName();
-			g.drawString(font, name, screenWidth - font.width(name) - 4, y, 0xFFC4B5FD);
+			String extra = module.hudExtra();
+			String line = extra == null ? module.getName() : module.getName() + " [" + extra + "]";
+			g.drawString(font, line, screenWidth - font.width(line) - 4, y, 0xFFC4B5FD);
 			y += 10;
 		}
 	}

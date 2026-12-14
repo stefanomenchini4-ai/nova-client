@@ -6,7 +6,13 @@
 		"MinecraftMixin",
 		"BlockMixin",
 		"EntityMixin",
-		"GameRendererMixin"
+		"GameRendererMixin",
+		"LivingEntityMixin",
+		"GameModeMixin",
+		"TimerMixin",
+		"CameraMixin",
+		"PlayerMixin",
+		"LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
